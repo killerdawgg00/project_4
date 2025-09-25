@@ -1,0 +1,184 @@
+@import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap');
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    /* Core System Colors */
+    --color-background: #FAFAFA; /* gray-50 */
+    --color-foreground: #1A1A1A; /* gray-900 */
+    --color-border: rgba(255, 255, 255, 0.1); /* white with opacity */
+    --color-input: #F5F5F5; /* gray-100 */
+    --color-ring: #00FF41; /* terminal-green */
+    
+    /* Card & Surface Colors */
+    --color-card: #F5F5F5; /* gray-100 */
+    --color-card-foreground: #1A1A1A; /* gray-900 */
+    --color-popover: #FFFFFF; /* white */
+    --color-popover-foreground: #1A1A1A; /* gray-900 */
+    
+    /* Muted Colors */
+    --color-muted: #F5F5F5; /* gray-100 */
+    --color-muted-foreground: #A0A0A0; /* gray-400 */
+    
+    /* Brand Colors */
+    --color-primary: #00FF41; /* terminal-green */
+    --color-primary-foreground: #1A1A1A; /* gray-900 */
+    --color-secondary: #1A1A1A; /* gray-900 */
+    --color-secondary-foreground: #E0E0E0; /* gray-300 */
+    
+    /* State Colors */
+    --color-destructive: #FF6B6B; /* red-400 */
+    --color-destructive-foreground: #FFFFFF; /* white */
+    --color-accent: #FFD700; /* yellow-400 */
+    --color-accent-foreground: #1A1A1A; /* gray-900 */
+    
+    /* Semantic Colors */
+    --color-success: #00FF41; /* terminal-green */
+    --color-success-foreground: #1A1A1A; /* gray-900 */
+    --color-warning: #FFA500; /* orange-400 */
+    --color-warning-foreground: #1A1A1A; /* gray-900 */
+    --color-error: #FF6B6B; /* red-400 */
+    --color-error-foreground: #FFFFFF; /* white */
+    
+    /* Terminal Specific Colors */
+    --color-terminal-bg: #0D1117; /* github-dark */
+    --color-terminal-text: #E0E0E0; /* gray-300 */
+    --color-terminal-cursor: #00FF41; /* terminal-green */
+    --color-terminal-comment: #8B949E; /* gray-500 */
+    
+    /* Brand Specific Colors */
+    --color-brand-primary: #00FF41; /* terminal-green */
+    --color-brand-secondary: #1A1A1A; /* gray-900 */
+    --color-brand-accent: #00CC33; /* green-600 */
+    --color-brand-surface: #F8F9FA; /* gray-50 */
+    --color-brand-canvas: #0D1117; /* github-dark */
+  }
+
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+    font-feature-settings: "rlig" 1, "calt" 1;
+  }
+
+  /* Terminal Cursor Animation */
+  @keyframes blink {
+    0%, 50% { opacity: 1; }
+    51%, 100% { opacity: 0.3; }
+  }
+
+  .terminal-cursor {
+    animation: blink 1.2s infinite;
+  }
+
+  /* Terminal Typing Effect */
+  @keyframes typing {
+    from { width: 0; }
+    to { width: 100%; }
+  }
+
+  .typing-effect {
+    overflow: hidden;
+    white-space: nowrap;
+    animation: typing 2s steps(40, end);
+  }
+
+  /* Smooth Transitions */
+  .transition-smooth {
+    transition: all 0.3s ease-out;
+  }
+
+  /* Terminal Window Chrome */
+  .terminal-window {
+    background: var(--color-terminal-bg);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 8px;
+    box-shadow: 0 4px 12px rgba(0, 255, 65, 0.1);
+  }
+
+  .terminal-header {
+    background: rgba(255, 255, 255, 0.05);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    padding: 12px 16px;
+    border-radius: 8px 8px 0 0;
+  }
+
+  .terminal-dots {
+    display: flex;
+    gap: 8px;
+  }
+
+  .terminal-dot {
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+  }
+
+  .terminal-dot.red { background: #FF5F56; }
+  .terminal-dot.yellow { background: #FFBD2E; }
+  .terminal-dot.green { background: #27CA3F; }
+
+  /* Form Enhancements */
+  .form-step-enter {
+    transform: translateX(30px);
+    opacity: 0;
+  }
+
+  .form-step-enter-active {
+    transform: translateX(0);
+    opacity: 1;
+    transition: all 0.4s ease-out;
+  }
+
+  /* Hover Micro-interactions */
+  .hover-lift {
+    transition: transform 0.2s ease-out, box-shadow 0.2s ease-out;
+  }
+
+  .hover-lift:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+  }
+
+  /* Status Indicators */
+  @keyframes pulse-dot {
+    0%, 100% { 
+      transform: scale(1);
+      opacity: 1;
+    }
+    50% { 
+      transform: scale(1.1);
+      opacity: 0.7;
+    }
+  }
+
+  .status-pulse {
+    animation: pulse-dot 2s infinite;
+  }
+
+  /* Auto-complete Suggestions */
+  .suggestion-enter {
+    transform: translateY(10px);
+    opacity: 0;
+  }
+
+  .suggestion-enter-active {
+    transform: translateY(0);
+    opacity: 1;
+    transition: all 0.3s ease-out;
+  }
+
+  /* Contextual Help Tooltips */
+  .tooltip-backdrop {
+    backdrop-filter: blur(8px);
+    background: rgba(0, 0, 0, 0.8);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 6px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+  }
+}
